@@ -5,8 +5,8 @@ public class bai3 {
         Scanner scanner = new Scanner(System.in);
         String[] licensePlate = new String[10000];
         int currentIndex = 0;
-        String regexPlate = "(30|29|51|52|16)[A-Z]-\\d{3}.\\d{2}";
-
+        String regexPlate =
+                "^(29|30|51|52|16)[A-Z]-\\d{3}\\.\\d{2}$";
         do {
             System.out.println("********************* QUẢN LÝ BIỂN SỐ XE *******************************");
             System.out.println("1. Thêm các biển số xe");
@@ -25,7 +25,7 @@ public class bai3 {
                         String plate;
                         do {
                             System.out.println("Nhập biển số thứ " + (currentIndex + 1) + ": ");
-                            plate = scanner.nextLine();
+                            plate = scanner.nextLine().trim();
                             if (!plate.matches(regexPlate)) {
                                 System.out.println("Biển số không hợp lệ.");
                             }
@@ -46,13 +46,17 @@ public class bai3 {
                     }
                     break;
                 case 3:
+                    if (currentIndex == 0) {
+                        System.out.println("Danh sách rỗng.");
+                        break;
+                    }
                     System.out.print("Nhập biển số cần tìm: ");
                     String search = scanner.nextLine();
 
                     boolean found = false;
                     for (int i = 0; i < currentIndex; i++) {
-                        if (licensePlate[i].equals(search)) {
-                            System.out.println("Đã tìm thấy: "+licensePlate[i]);
+                        if (licensePlate[i].equalsIgnoreCase(search)) {
+                            System.out.println("Đã tìm thấy: " + licensePlate[i]);
                             found = true;
                             break;
                         }
@@ -62,15 +66,19 @@ public class bai3 {
                     }
                     break;
                 case 4:
+                    if (currentIndex == 0) {
+                        System.out.println("Danh sách rỗng.");
+                        break;
+                    }
                     System.out.print("Nhập mã tỉnh cần tìm: ");
-                    String province  = scanner.nextLine();
+                    String province = scanner.nextLine();
 
                     boolean foundProvince = false;
                     for (int i = 0; i < currentIndex; i++) {
-                        if (licensePlate[i].startsWith(province )) {
-                            System.out.println("Đã tìm thấy: "+licensePlate[i]);
+                        if (licensePlate[i].startsWith(province)) {
+                            System.out.println("Đã tìm thấy: " + licensePlate[i]);
                             foundProvince = true;
-                            break;
+
                         }
                     }
                     if (!foundProvince) {
@@ -78,10 +86,10 @@ public class bai3 {
                     }
                     break;
                 case 5:
-                    for (int i = 0 ; i<currentIndex-1;i++){
+                    for (int i = 0; i < currentIndex - 1; i++) {
                         int minIndex = i;
-                        for (int j = i  +1 ;j<currentIndex;j++){
-                            if(licensePlate[minIndex].compareTo(licensePlate[j])>0){
+                        for (int j = i + 1; j < currentIndex; j++) {
+                            if (licensePlate[minIndex].compareTo(licensePlate[j]) > 0) {
                                 minIndex = j;
                             }
                         }
@@ -90,6 +98,9 @@ public class bai3 {
                         licensePlate[minIndex] = temp;
                     }
                     System.out.println("Đã sắp xếp.");
+                    for (int i = 0; i < currentIndex; i++) {
+                        System.out.println(licensePlate[i]);
+                    }
                     break;
                 case 6:
                     System.out.println("Đã thoát!!!");
